@@ -77,8 +77,8 @@ list postmulti instances and their status.
 `postmulti -l`
 
 ```
--               -               y         /etc/postfix
-postfix-2      group2           y         /etc/postfix-2
+-               -                 y         /etc/postfix
+postfix-2        postfix_group_2  y         /etc/postfix-2
 ```
 
 Check Netstat to see if it's running
