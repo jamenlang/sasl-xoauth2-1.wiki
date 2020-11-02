@@ -37,7 +37,7 @@ Make your /etc/postfix-2/main.cf file modifications, follow the readme to make a
 
 edit your original /etc/postfix/main.cf file
 
-modify this line to make local mail go out of this relay by default, and also on the primary ip address.
+modify this line to make local mail go out of this relay by default, and also on the primary IP address.
 
 `inet_interfaces = localhost, 169.254.1.12`
 
