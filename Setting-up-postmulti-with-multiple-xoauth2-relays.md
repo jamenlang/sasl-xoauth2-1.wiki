@@ -4,24 +4,24 @@ Let's say that I have 4 gmail accounts. fax@test.net, everything@test.net, impor
 
 My relay server is configured with an IP of 169.254.1.12.
 
-I want all mail sent from my organization to be sent through my relay as sender@test.net no matter who it's actually sent by. But, there are some critical services running on some machines, so I also want to get super important messages from important@test.net, we can set up two xoauth2 enabled postfix relay instances to get the super important ones to be sent out of a totally separate account when emails are sent to 169.254.1.13.
+I want all mail sent by my organization to be sent through my relay as sender@test.net no matter who it's actually sent by. But, there are some critical services running on some machines, so I also want to get super important messages from important@test.net. We can set up two xoauth2 enabled postfix relay instances on the same server to get the super important ones to be sent out of a totally separate account when emails are sent to another IP address. We'll use 169.254.1.13 for the second instance of postfix.
 
 ### Let's Start!
-After a working relay server is configured with 169.254.1.12, you can add on to it with postmulti, that way an xoauth2 account can be specified as a relay account based on the IP address the message is sent to.
+After a working relay server is configured with 169.254.1.12, you can add on to it with postmulti. That way, an xoauth2 account can be specified as the relay account to be used based on the IP address the message is sent to.
 
 To begin, tell the server that you want to use postmulti
 
 `$postmulti -e init`
 
-this allows the following command to be ran, creating the directories for the next instance of postfix.
-A group can be specified for control of instances by group, if it's not used then put in a description word.
+This allows the following command to be ran, creating the directories for the next instance of postfix.
+A group can be specified for control of instances by group. If groups are not going to be used, put in a description word.
 
 ```
 $postmulti -I postfix-2 -G postfix_group_2 -e create config_directory=/etc/postfix-2 queue_directory=/var/spool/postfix-2 data_directory=/var/lib/postfix-2
 ```
 
 This puts some configuration lines at the end of your current postfix/main.cf file.
-some of the configuration lines that are automatically placed there need to be modified.
+Some of the configuration lines that are automatically placed there need to be modified.
 
 Comment out these lines.
 
