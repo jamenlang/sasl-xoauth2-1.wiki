@@ -76,5 +76,22 @@ Nov  2 15:23:39 relay sasl-xoauth2:   2020-11-02 15:23:39: Client: destroyed
 list postmulti instances and their status.
 `postmulti -l`
 
+```
+-               -               y         /etc/postfix
+postfix-2      group2           y         /etc/postfix-2
+```
+
 Check Netstat to see if it's running
 `netstat -tulpn`
+
+The output should contain both IP addresses.
+
+```
+tcp        0      0 0.0.0.0:80              0.0.0.0:*               LISTEN      1782/apache2
+tcp        0      0 127.0.0.53:53           0.0.0.0:*               LISTEN      707/systemd-resolve
+tcp        0      0 0.0.0.0:22              0.0.0.0:*               LISTEN      793/sshd: /usr/sbin
+tcp        0      0 169.254.1.12:25      0.0.0.0:*                  LISTEN      28618/master
+tcp        0      0 127.0.0.1:25            0.0.0.0:*               LISTEN      28485/master
+tcp        0      0 169.254.1.13:25      0.0.0.0:*                  LISTEN      28485/master
+udp        0      0 127.0.0.53:53           0.0.0.0:*                           707/systemd-resolve
+```
