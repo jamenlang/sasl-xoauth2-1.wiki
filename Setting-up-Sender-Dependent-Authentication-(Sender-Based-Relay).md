@@ -1,0 +1,34 @@
+### Use Case:
+
+Let's say that I have 4 gmail accounts. fax@test.net, everything@test.net, important@test.net and sender@test.net
+
+My relay server is configured with an IP of 169.254.1.12.
+
+I want mail sent by my organization to be sent through my relay as the account specified in the "From:" field of the message, and send out through everything@test.net if no "From:" is specified, or it doesn't match the other 3 addresses. 
+
+### Let's Start!
+After a working relay server is configured, the /etc/postfix/main.cf can be modified to add in the following lines.
+
+```
+smtp_sender_dependent_authentication = yes
+sender_dependent_relayhost_maps = hash:/etc/postfix/sender_relay
+```
+
+Then, the /etc/postfix/sasl_passwd file can be modified
+
+```
+fax@test.net fax@test.net:/etc/tokens/fax@test.net
+important@test.net important@test.net:/etc/tokens/important@test.net
+sender@test.net sender@test.net:/etc/tokens/sender@test.net
+
+[smtp.gmail.com]:587 everything@test.net:/etc/tokens/everything@test.net
+```
+
+Then edit the /etc/postfix/sender_relay
+
+```
+fax@test.net [smtp.gmail.com]:587
+important@test.net [smtp.gmail.com]:587
+sender@test.net [smtp.gmail.com]:587
+```
+
