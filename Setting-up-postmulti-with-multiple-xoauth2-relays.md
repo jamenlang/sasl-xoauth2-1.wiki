@@ -44,10 +44,13 @@ And then start it.
 `postfix -c/etc/postfix-2 start`
 
 ### A note for chroot
+
 DNS will not be able to resolve without a resolv.conf file located in /var/spool
+
 `cp /etc/resolv.conf /var/spool/postfix-2/etc/resolv.conf`
 
-It will also need some library files that will not be created automatically. 
+It will also need some library files that will not be created automatically.
+
 `cp /var/spool/postfix/lib/x86_64-linux-gnu /var/spool/postfix-munis/lib -r`
 
 If these are not copied to the new instance /var/spool directory, you'll get an error when it comes time to get a new 
@@ -58,7 +61,8 @@ Nov  2 15:23:39 relay sasl-xoauth2:   2020-11-02 15:23:39: TokenStore::Refresh: 
 Nov  2 15:23:39 relay sasl-xoauth2:   2020-11-02 15:23:39: TokenStore::Refresh: request: client_id=xxx-xxxxxxx.apps.googleusercontent.com&client_secret=xxxxx-xxxx&grant_type=refresh_token&refresh_token=xxxxxxxx
 Nov  2 15:23:39 relay sasl-xoauth2:   2020-11-02 15:23:39: TokenStore::Refresh: http error: Could not resolve host: accounts.google.com
 Nov  2 15:23:39 relay sasl-xoauth2:   2020-11-02 15:23:39: Client::DoStep: new state 0 and err -5
-Nov  2 15:23:39 relay sasl-xoauth2:   2020-11-02 15:23:39: Client: destroyed```
+Nov  2 15:23:39 relay sasl-xoauth2:   2020-11-02 15:23:39: Client: destroyed
+```
 
 
 Troubleshooting
