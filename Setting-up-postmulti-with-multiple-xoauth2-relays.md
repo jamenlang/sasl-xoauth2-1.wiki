@@ -10,22 +10,28 @@ I want all mail in my organization to be sent from my relay as sender@test.net n
 After a working relay server is configured with 169.254.1.12, you can add on to it with postmulti, that way an xoauth2 account can be specified as a relay account based on the IP address the message is sent to.
 
 To begin, tell the server that you want to use postmulti
+
 `$postmulti -e init`
 
 this allows the following command to be ran, creating the directories for the next instance of postfix.
 A group can be specified for control of instances by group, if it's not used then put in a description word.
 
-```$postmulti -I postfix-2 -G postfix_group_2 -e create config_directory=/etc/postfix-2 queue_directory=/var/spool/postfix-2 data_directory=/var/lib/postfix-2```
+```
+$postmulti -I postfix-2 -G postfix_group_2 -e create config_directory=/etc/postfix-2 queue_directory=/var/spool/postfix-2 data_directory=/var/lib/postfix-2
+```
 
 This puts some configuration lines at the end of your current postfix/main.cf file.
 some of the configuration lines that are automatically placed there need to be modified.
 
 Comment out these lines.
 
-```#master_service_disable = inet
-#authorized_submit_users =```
+```
+#master_service_disable = inet
+#authorized_submit_users =
+```
 Add the interface lines.
-inet_interfaces = 169.254.1.13
+
+`inet_interfaces = 169.254.1.13`
 
 Make your /etc/postfix-2/main.cf file modifications, follow the readme to make a relay setup like you did for the first instance of postfix, they'll be almost identical except for the new lines at the bottom.
 
@@ -65,7 +71,7 @@ Nov  2 15:23:39 relay sasl-xoauth2:   2020-11-02 15:23:39: Client: destroyed
 ```
 
 
-Troubleshooting
+###Troubleshooting
 list postmulti instances and their status.
 `postmulti -l`
 
