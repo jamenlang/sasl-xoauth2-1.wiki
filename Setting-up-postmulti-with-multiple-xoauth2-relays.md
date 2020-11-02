@@ -1,12 +1,12 @@
-Use Case:
+### Use Case:
 
-I have 4 accounts. fax@test.net, everything@test.net, important@test.net and sender@test.net
+Let's say that I have 4 gmail accounts. fax@test.net, everything@test.net, important@test.net and sender@test.net
 
-My relay server is configured with an ip of 169.254.1.12.
+My relay server is configured with an IP of 169.254.1.12.
 
-I want all mail in my organization to be sent from my relay as sender@test.net no matter who it's actually sent by. But I also want to get super important messages from important@test.net when emails are sent to 169.254.1.13.
+I want all mail sent from my organization to be sent through my relay as sender@test.net no matter who it's actually sent by. But, there are some critical services running on some machines, so I also want to get super important messages from important@test.net, we can set up two xoauth2 enabled postfix relay instances to get the super important ones to be sent out of a totally separate account when emails are sent to 169.254.1.13.
 
-
+### Let's Start!
 After a working relay server is configured with 169.254.1.12, you can add on to it with postmulti, that way an xoauth2 account can be specified as a relay account based on the IP address the message is sent to.
 
 To begin, tell the server that you want to use postmulti
