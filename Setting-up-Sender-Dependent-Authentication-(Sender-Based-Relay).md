@@ -32,3 +32,4 @@ important@test.net [smtp.gmail.com]:587
 sender@test.net [smtp.gmail.com]:587
 ```
 
+Each of these accounts will need to be set up with oauth2 and have their information placed at `/etc/tokens/[address]` or `/var/spool/postfix/etc/tokens/[address]`
