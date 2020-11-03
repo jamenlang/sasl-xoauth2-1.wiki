@@ -20,7 +20,7 @@ Make the script executable with `chmod +x`
 
 Run it as often as you'd like with cron.
 
-If you have multiple instances of postmulti, try a more dynamic script, or check out [this gist] (https://gist.github.com/jamenlang/49513b92f2d063ea132ee583395c75e7) for dynamically managing postmulti instances.
+If you have multiple instances of postmulti, try a more dynamic script, or check out [this gist)(https://gist.github.com/jamenlang/49513b92f2d063ea132ee583395c75e7) for dynamically managing postmulti instances.
 
 
 ```
