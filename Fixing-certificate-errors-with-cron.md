@@ -20,3 +20,18 @@ Make the script executable with `chmod +x`
 
 Run it as often as you'd like with cron.
 
+If you have multiple instances of postmulti, try a more dynamic script
+
+```
+#!/bin/bash
+# assuming all of the instances start with "postf" e.g. "postfix-2"
+
+mapfile -t instance_array < <( find /etc* -maxdepth 1 -type d -name "postf*" -printf "%f\n" )
+for instance in "${instance_array[@]}"
+do
+   echo "processing cert files for ${instance}"
+   mkdir -p "/var/spool/${instance}/etc/ssl/certs"
+   cp /etc/ssl/certs/ca-certificates.crt "/var/spool/${instance}/etc/ssl/certs/ca-certificates.crt"
+done
+```
+
