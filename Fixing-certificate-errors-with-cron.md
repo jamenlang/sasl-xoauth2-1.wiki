@@ -4,6 +4,8 @@ If you're seeing the error
 
 Make a small bash script, I named mine `fix_certs.sh`
 
+This will copy over new certificate files in the event that ca-certificates is updated.
+
 ```
 #!/bin/bash
 mkdir -p /var/spool/postfix/etc/ssl/certs
@@ -20,20 +22,4 @@ Make the script executable with `chmod +x`
 
 Run it as often as you'd like with cron.
 
-If you have multiple instances of postmulti, try a more dynamic script, or check out [this gist](https://gist.github.com/jamenlang/49513b92f2d063ea132ee583395c75e7) for dynamically managing postmulti instances.
-
-
-```
-#!/bin/bash
-# assuming all of the instances start with "postf" e.g. "postfix-2"
-
-mapfile -t instance_array < <( find /etc* -maxdepth 1 -type d -name "postf*" -printf "%f\n" )
-for instance in "${instance_array[@]}"
-do
-   echo "processing cert files for ${instance}"
-   mkdir -p "/var/spool/${instance}/etc/ssl/certs"
-   cp /etc/ssl/certs/ca-certificates.crt "/var/spool/${instance}/etc/ssl/certs/ca-certificates.crt"
-done
-```
-
-
+If you have multiple instances of postmulti, check out [this gist](https://gist.github.com/jamenlang/49513b92f2d063ea132ee583395c75e7) for dynamically managing postmulti instances.
