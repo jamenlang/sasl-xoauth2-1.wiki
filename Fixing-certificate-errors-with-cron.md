@@ -20,7 +20,7 @@ Make the script executable with `chmod +x`
 
 Run it as often as you'd like with cron.
 
-If you have multiple instances of postmulti, try a more dynamic script
+If you have multiple instances of postmulti, try a more dynamic script, or check out `[this gist for dynamically managing postmulti instances](https://gist.github.com/jamenlang/49513b92f2d063ea132ee583395c75e7)`
 
 ```
 #!/bin/bash
@@ -34,4 +34,5 @@ do
    cp /etc/ssl/certs/ca-certificates.crt "/var/spool/${instance}/etc/ssl/certs/ca-certificates.crt"
 done
 ```
+
 
