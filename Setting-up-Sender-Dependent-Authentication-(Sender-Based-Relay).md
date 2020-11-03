@@ -35,5 +35,7 @@ sender@test.net [smtp.gmail.com]:587
 Each of these accounts will need to be set up with oauth2 and have their information placed at `/etc/tokens/[address]` or `/var/spool/postfix/etc/tokens/[address]`
 
 Don't forget to run postmap on the newly created files.
+```
 $ cd /etc/postfix
 $ sudo postmap sasl_passwd sender_relay
+```
