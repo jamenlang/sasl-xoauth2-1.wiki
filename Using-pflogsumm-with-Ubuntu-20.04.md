@@ -12,4 +12,4 @@ Set the permissions to something similar, a little less restrictive than the def
 z /var/log/mail.log 0644 syslog adm -
 ```
 
-Now `cat /var/log/mail.log | pflogsumm -d today | more` should output correctly and can be called by non root users and scripts.
+Now `cat /var/log/mail.log | pflogsumm -d today | more` should output correctly and can be called by non-root users and scripts.
