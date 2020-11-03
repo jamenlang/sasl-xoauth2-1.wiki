@@ -57,7 +57,7 @@ DNS will not be able to resolve without a resolv.conf file located in /var/spool
 
 It will also need some library files that will not be created automatically.
 
-`$ cp /var/spool/postfix/lib/x86_64-linux-gnu /var/spool/postfix-munis/lib -r`
+`$ cp /var/spool/postfix/lib/x86_64-linux-gnu /var/spool/postfix-2/lib -r`
 
 If these are not copied to the new instance /var/spool directory, you'll get an error when it comes time to get a new 
 
