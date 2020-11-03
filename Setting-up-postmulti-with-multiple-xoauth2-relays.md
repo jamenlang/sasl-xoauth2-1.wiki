@@ -51,7 +51,9 @@ And then start it.
 
 ### A note for chroot
 
-DNS will not be able to resolve without a resolv.conf file located in /var/spool, It might be a good idea to check the contents of this file first.
+If you have multiple instances of postmulti, check out [this gist](https://gist.github.com/jamenlang/49513b92f2d063ea132ee583395c75e7) for dynamically managing postmulti instances, this script covers everything below.
+
+DNS will not be able to resolve without a resolv.conf file located in /var/spool/post-whatever directory, It might be a good idea to check the contents of this file first.
 
 `$ cp /etc/resolv.conf /var/spool/postfix-2/etc/resolv.conf`
 
@@ -59,7 +61,7 @@ It will also need some library files that will not be created automatically.
 
 `$ cp /var/spool/postfix/lib/x86_64-linux-gnu /var/spool/postfix-2/lib -r`
 
-If these are not copied to the new instance /var/spool directory, you'll get an error when it comes time to get a new 
+If these are not copied to the new instance /var/spool directory, you'll get an error when it comes time to get a new token.
 
 ```
 TokenStore::GetAccessToken: token expired. refreshing.
