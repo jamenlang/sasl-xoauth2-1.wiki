@@ -11,13 +11,13 @@ After a working relay server is configured with 169.254.1.12, you can add on to 
 
 To begin, tell the server that you want to use postmulti
 
-`$postmulti -e init`
+`$ postmulti -e init`
 
 This allows the following command to be ran, creating the directories for the next instance of postfix.
 A group can be specified for control of instances by group. If groups are not going to be used, put in a description word.
 
 ```
-$postmulti -I postfix-2 -G postfix_group_2 -e create config_directory=/etc/postfix-2 queue_directory=/var/spool/postfix-2 data_directory=/var/lib/postfix-2
+$ postmulti -I postfix-2 -G postfix_group_2 -e create config_directory=/etc/postfix-2 queue_directory=/var/spool/postfix-2 data_directory=/var/lib/postfix-2
 ```
 
 This puts some configuration lines at the end of your current postfix/main.cf file.
@@ -43,21 +43,21 @@ modify this line to make local mail go out of this relay by default, and also on
 
 If everything looks OK, enable the new instance.
 
-`postmulti -i postfix-2 -e enable`
+`$ postmulti -i postfix-2 -e enable`
 
 And then start it.
 
-`postfix -c/etc/postfix-2 start`
+`$ postfix -c/etc/postfix-2 start`
 
 ### A note for chroot
 
 DNS will not be able to resolve without a resolv.conf file located in /var/spool
 
-`cp /etc/resolv.conf /var/spool/postfix-2/etc/resolv.conf`
+`$ cp /etc/resolv.conf /var/spool/postfix-2/etc/resolv.conf`
 
 It will also need some library files that will not be created automatically.
 
-`cp /var/spool/postfix/lib/x86_64-linux-gnu /var/spool/postfix-munis/lib -r`
+`$ cp /var/spool/postfix/lib/x86_64-linux-gnu /var/spool/postfix-munis/lib -r`
 
 If these are not copied to the new instance /var/spool directory, you'll get an error when it comes time to get a new 
 
@@ -74,7 +74,7 @@ Nov  2 15:23:39 relay sasl-xoauth2:   2020-11-02 15:23:39: Client: destroyed
 ### Troubleshooting
 
 list postmulti instances and their status.
-`postmulti -l`
+`$ postmulti -l`
 
 ```
 -               -                 y         /etc/postfix
@@ -82,7 +82,7 @@ postfix-2        postfix_group_2  y         /etc/postfix-2
 ```
 
 Check Netstat to see if it's running
-`netstat -tulpn`
+`$ netstat -tulpn`
 
 The output should contain both IP addresses.
 
