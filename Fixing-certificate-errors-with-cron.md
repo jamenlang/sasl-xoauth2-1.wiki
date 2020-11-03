@@ -14,5 +14,9 @@ mkdir -p /var/spool/postfix-2/etc/ssl/certs
 cp /etc/ssl/certs/ca-certificates.crt /var/spool/postfix-2/etc/ssl/certs/ca-certificates.crt
 ```
 
+Make the script executable with `chmod +x'
+
+`$ sudo chmod +x fix_certs.sh'
+
 Run it as often as you'd like with cron.
 
