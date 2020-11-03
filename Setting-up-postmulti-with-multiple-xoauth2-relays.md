@@ -20,7 +20,7 @@ A group can be specified for control of instances by group. If groups are not go
 $ postmulti -I postfix-2 -G postfix_group_2 -e create config_directory=/etc/postfix-2 queue_directory=/var/spool/postfix-2 data_directory=/var/lib/postfix-2
 ```
 
-This puts some configuration lines at the end of your current postfix/main.cf file.
+This puts some configuration lines at the end of your current `/etc/postfix/main.cf` file.
 Some of the configuration lines that are automatically placed there need to be modified.
 
 Comment out these lines.
@@ -51,7 +51,7 @@ And then start it.
 
 ### A note for chroot
 
-DNS will not be able to resolve without a resolv.conf file located in /var/spool
+DNS will not be able to resolve without a resolv.conf file located in /var/spool, It might be a good idea to check the contents of this file first.
 
 `$ cp /etc/resolv.conf /var/spool/postfix-2/etc/resolv.conf`
 
