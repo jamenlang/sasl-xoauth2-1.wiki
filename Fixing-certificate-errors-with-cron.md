@@ -66,7 +66,7 @@ $
 
 As you can see, the `/usr/share/ca-certificates` is not available for the chrooted environment. Any symlink that points to a directory outside of the chroot environment would end up with an error like this.
 
-You can do any of the following to fix this certificate issue. 
+You can do any of the following to fix this certificate issue:
 
 1.) Copy the real file to `/var/spool/postfix/etc/ssl/certs/` and update the symlink that curl is using.
 
