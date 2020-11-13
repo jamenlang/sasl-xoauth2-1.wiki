@@ -4,7 +4,7 @@ For example, all mail relayed through the postfix server shows up as test@test.n
 
 This can be achieved with canonical maps and header checks.
 
-# Please Note:
+## Please Note:
 The following information can be applied to instances of postfix running on a server configured with sasl-xoauth2 or one that sends to a sasl-xoauth2 configured relay.
 
 
