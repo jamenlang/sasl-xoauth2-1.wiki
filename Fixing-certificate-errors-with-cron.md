@@ -53,14 +53,17 @@ Take note of the file name, we'll be updating the symlink later. In this case it
 
 ```
 $ stat /etc/ssl/certs/4a6481c9.0
-/etc/ssl/certs/4a6481c9.0 -> GlobalSign_Root_CA_-_R2.pem
+File: /etc/ssl/certs/4a6481c9.0 -> GlobalSign_Root_CA_-_R2.pem
+Size: ... symbolic link
+...
 $
 ```
-keep going until you get to a real file and not a symlink.
+keep going until you get to a real file and not a symlink. It will not have the characters `->` in the output line of `File:` and will not say `symbolic link` in the output line `Size:`.
 
 ```
 $ stat /etc/ssl/certs/GlobalSign_Root_CA_-_R2.pem
-/etc/ssl/certs/GlobalSign_Root_CA_-_R2.pem -> /usr/share/ca-certificates/mozilla/GlobalSign_Root_CA_-_R2.crt
+File: /etc/ssl/certs/GlobalSign_Root_CA_-_R2.pem -> /usr/share/ca-certificates/mozilla/GlobalSign_Root_CA_-_R2.crt
+Size: ... symbolic link
 $
 ```
 
