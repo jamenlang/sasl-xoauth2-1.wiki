@@ -1,6 +1,6 @@
 Headers can be modified by postfix to add additional information or change existing information to something else.
 
-For example, all mail relayed through the postfix server shows up as test@test.net, but you want it to be a little less generic looking and show more details in the header (e.g. which server sent this email).
+For example, all mail sent locally from the postfix server shows up as test@test.net, but you want it to be a little less generic looking and show more details in the header (e.g. which server sent this email).
 
 This can be achieved with canonical maps and header checks.
 
