@@ -58,20 +58,19 @@ Size: ... symbolic link
 ...
 $
 ```
-keep going until you get to a real file and not a symlink. It will not have the characters `->` in the output line of `File:` and will not say `symbolic link` in the output line `Size:`.
 
-```
-$ stat /etc/ssl/certs/GlobalSign_Root_CA_-_R2.pem
-File: /etc/ssl/certs/GlobalSign_Root_CA_-_R2.pem -> /usr/share/ca-certificates/mozilla/GlobalSign_Root_CA_-_R2.crt
-Size: ... symbolic link
+Use the readlink command to find the actual file, readlink will recurse through multiple symlinks with the -f parameter.
+`
+$ readlink -f /etc/ssl/certs/4a6481c9.0
+/usr/share/ca-certificates/mozilla/GlobalSign_Root_CA_-_R2.crt
 $
-```
+`
 
-As you can see, the `/usr/share/ca-certificates` is not available for the chrooted environment. Any symlink that points to a directory outside of the chroot environment would end up with an error like this.
+As you can see, the `/usr/share/ca-certificates` is probably not available for the chrooted environment. Any symlink that points to a directory outside of the chroot environment would end up with an error like this.
 
 You can do any of the following to fix this certificate issue:
 
-1.) Copy the real file to `/var/spool/postfix/etc/ssl/certs/` and update the symlink that curl is using.
+1.) Copy the real file to `/var/spool/postfix/etc/ssl/certs/` and update the symlink that CURL is using.
 
 ```
 $ cp /usr/share/ca-certificates/mozilla/GlobalSign_Root_CA_-_R2.crt /var/spool/postfix/etc/ssl/certs/
