@@ -94,3 +94,5 @@ $ mkdir -p /var/spool/postfix/usr/share/
 $ cp /usr/share/ca-certificates /var/spool/postfix/usr/share/ -r
 $
 ```
+
+If you have multiple instances of postmulti, check out [this gist](https://gist.github.com/jamenlang/ea09bdebf606790704a960c266d74971) for dynamically managing postmulti instances with symlinked certificates.
