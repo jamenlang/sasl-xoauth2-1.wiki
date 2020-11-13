@@ -11,12 +11,14 @@ The following information can be applied to instances of postfix running on a se
 edit `/etc/postfix/sender_canonical_maps`
 
 add the email address that is set up with sasl-xoauth2
+
 `/.+/ test@test.net`
 
 
 edit `/etc/postfix/smtp_header_checks`
 
 add the server name in the replacement `From:` part and a further identifying email in the `<>`
+
 `/^From:(.*)/i REPLACE From: FancyName <fancyemail - this will be overwritten later>`
 
 
