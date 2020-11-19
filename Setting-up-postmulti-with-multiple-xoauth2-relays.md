@@ -21,7 +21,9 @@ $ postmulti -I postfix-2 -G postfix_group_2 -e create config_directory=/etc/post
 ```
 
 This puts some configuration lines at the end of your current `/etc/postfix/main.cf` file.
-Some of the configuration lines that are automatically placed there need to be modified.
+Some of the configuration lines that are automatically placed there might need to be modified.
+
+Make your /etc/postfix-2/main.cf file modifications, follow the readme to make a relay setup like you did for the first instance of postfix, they'll be almost identical except for the new lines at the bottom.
 
 Comment out these lines.
 
@@ -33,7 +35,6 @@ Add the interface lines.
 
 `inet_interfaces = 169.254.1.13`
 
-Make your /etc/postfix-2/main.cf file modifications, follow the readme to make a relay setup like you did for the first instance of postfix, they'll be almost identical except for the new lines at the bottom.
 
 edit your original /etc/postfix/main.cf file
 
