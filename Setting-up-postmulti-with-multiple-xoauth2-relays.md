@@ -98,3 +98,15 @@ tcp        0      0 127.0.0.1:25            0.0.0.0:*               LISTEN      
 tcp        0      0 169.254.1.13:25      0.0.0.0:*                  LISTEN      28485/master
 udp        0      0 127.0.0.53:53           0.0.0.0:*                           707/systemd-resolve
 ```
+
+Checking Mail Queues
+
+regular postfix instance queues can be checked with
+ 
+`postqueue -p`
+
+Additional instances can be checked with postmulti
+
+`postmulti -i postfix-2 -x postqueue -p`
+
+Postmulti queues can be cleared with `postmulti -i postfix-2 -x postsuper -d ALL`
