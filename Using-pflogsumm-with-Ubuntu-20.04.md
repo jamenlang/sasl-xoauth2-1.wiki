@@ -22,4 +22,5 @@ Here's another script to keep permissions nice and accessible.
 #!/bin/bash
 
 sed -i 's@z /var/log/mail.log 0640 syslog adm -@z /var/log/mail.log 0644 syslog adm -@g' /usr/lib/tmpfiles.d/00rsyslog.conf
+chmod 644 /var/log/mail.log
 ```
